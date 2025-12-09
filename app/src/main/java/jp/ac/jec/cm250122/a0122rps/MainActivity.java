@@ -18,8 +18,9 @@ import java.util.Random;
 public class MainActivity extends AppCompatActivity {
     private ImageView[] items;
     private TextView txtInfo;
-    private Button btnStart;   // 勝負!
-    private Button btnNext;    // 次の戦い
+    private TextView txtWinStreak;  // NEW: Display win streak
+    private Button btnStart;
+    private Button btnNext;
     private ImageView imgCpu;
     private int selectedItem = -1;
     private int winCount = 0;
@@ -29,13 +30,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.txtCpu), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
+        // Initialize views
         txtInfo = findViewById(R.id.txtinfo);
+        txtWinStreak = findViewById(R.id.txtWinStreak);  // NEW
         btnStart = findViewById(R.id.btnStart);
         btnNext = findViewById(R.id.btnNext);
         imgCpu = findViewById(R.id.imgCpu);
@@ -45,53 +48,57 @@ public class MainActivity extends AppCompatActivity {
         items[1] = findViewById(R.id.imagChoki);
         items[2] = findViewById(R.id.imagePa);
 
-        // --- プレイヤー画像クリック ---
+        // Player image click handlers
         for (int i = 0; i < items.length; i++) {
             int index = i;
             items[i].setOnClickListener(view -> onClickImage(index));
         }
 
-        // --- 「勝負!」ボタン ---
+        // "勝負!" button
         btnStart.setOnClickListener(v -> {
             if (selectedItem == -1) return;
 
+            // Generate CPU's hand
             int cpu = new Random().nextInt(3);
             int[] itemRes = {R.drawable.j_gu02, R.drawable.j_ch02, R.drawable.j_pa02};
             imgCpu.setImageResource(itemRes[cpu]);
 
+            // Judge the result
             judgeJanken(cpu);
 
-            // 状態③
+            // State③: Disable selection, enable "Next"
             for (ImageView img : items) img.setEnabled(false);
             btnStart.setEnabled(false);
             btnNext.setEnabled(true);
             imgCpu.setVisibility(View.VISIBLE);
         });
 
-        // --- 「次の戦い」ボタン ---
+        // "次の戦い" button
         btnNext.setOnClickListener(v -> resetGameState());
 
-        // 初期状態に設定
+        // Set initial state
         resetGameState();
     }
 
-    // プレイヤーの手がクリックされた時
+    // When player selects a hand
     private void onClickImage(int index) {
         selectedItem = index;
 
+        // Highlight selected item
         for (int i = 0; i < items.length; i++) {
-            items[i].setBackgroundColor(i == index ? Color.RED : Color.WHITE);
+            items[i].setBackgroundColor(i == index ? Color.parseColor("#FFD700") : Color.WHITE);
         }
 
-        // 状態②
+        // State②: Enable "勝負!" button
         btnStart.setEnabled(true);
     }
 
-    // 初期状態または次の戦い押下時に呼ぶ
+    // Reset to initial state or after "Next Battle"
     private void resetGameState() {
-        txtInfo.setText("何連勝できるかな?");
+        txtInfo.setText(R.string.default_message);
         txtInfo.setTextColor(Color.BLACK);
 
+        // State①: Enable hand selection
         for (ImageView img : items) {
             img.setEnabled(true);
             img.setBackgroundColor(Color.WHITE);
@@ -101,23 +108,47 @@ public class MainActivity extends AppCompatActivity {
         btnNext.setEnabled(false);
         imgCpu.setVisibility(View.INVISIBLE);
         selectedItem = -1;
+
+        // Update win streak display
+        updateWinStreakDisplay();
     }
 
-    // 勝負判定
+    // Judge the game result
     private void judgeJanken(int cpu) {
         txtInfo.setTextColor(Color.RED);
 
         if (selectedItem == cpu) {
+            // Draw
             txtInfo.setText(getString(R.string.draw));
+            txtInfo.setTextColor(Color.parseColor("#FF9800"));  // Orange for draw
             winCount = 0;
-        } else if ((selectedItem == 0 && cpu == 1) ||
-                (selectedItem == 1 && cpu == 2) ||
-                (selectedItem == 2 && cpu == 0)) {
+        } else if ((selectedItem == 0 && cpu == 1) ||  // Rock beats Scissors
+                (selectedItem == 1 && cpu == 2) ||  // Scissors beats Paper
+                (selectedItem == 2 && cpu == 0)) {  // Paper beats Rock
+            // Win
             winCount++;
             txtInfo.setText(getString(R.string.format_win_info, winCount));
+            txtInfo.setTextColor(Color.parseColor("#4CAF50"));  // Green for win
         } else {
+            // Lose
             txtInfo.setText(getString(R.string.lose));
+            txtInfo.setTextColor(Color.RED);
             winCount = 0;
+        }
+
+        // Update win streak display
+        updateWinStreakDisplay();
+    }
+
+    // NEW: Update the win streak display
+    private void updateWinStreakDisplay() {
+        if (winCount > 0) {
+            txtWinStreak.setText(getString(R.string.format_win_streak, winCount));
+            txtWinStreak.setVisibility(View.VISIBLE);
+            txtWinStreak.setTextColor(Color.parseColor("#4CAF50"));  // Green
+            txtWinStreak.setTextSize(24);
+        } else {
+            txtWinStreak.setVisibility(View.GONE);
         }
     }
 }

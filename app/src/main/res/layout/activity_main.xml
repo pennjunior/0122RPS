@@ -1,88 +1,162 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/txtCpu"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".MainActivity">
-
-    <ImageView
-        android:id="@+id/imageView2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:srcCompat="@drawable/title_image" />
-
-    <TextView
-        android:id="@+id/txtinfo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/info" />
+    android:fillViewport="true"
+    android:background="#FFF8E1">
 
     <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="16dp"
+        tools:context=".MainActivity">
+
+        <!-- Title Image -->
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/title_image" />
+
+        <!-- Win Streak Display (NEW) -->
+        <TextView
+            android:id="@+id/txtWinStreak"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/format_win_streak"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#4CAF50"
+            android:visibility="gone"
+            android:padding="8dp"
+            android:background="#E8F5E9" />
+
+        <!-- Info Text -->
+        <TextView
+            android:id="@+id/txtinfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/default_message"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:padding="12dp" />
+
+        <!-- Player's Hand Selection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="あなたの手"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/imageGu"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:padding="8dp"
+                android:background="@android:color/white"
+                android:contentDescription="グー"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/j_gu02" />
+
+            <ImageView
+                android:id="@+id/imagChoki"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:padding="8dp"
+                android:background="@android:color/white"
+                android:contentDescription="チョキ"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/j_ch02" />
+
+            <ImageView
+                android:id="@+id/imagePa"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:padding="8dp"
+                android:background="@android:color/white"
+                android:contentDescription="パー"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/j_pa02" />
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="@string/start"
+                android:textSize="18sp"
+                android:enabled="false"
+                android:backgroundTint="#2196F3" />
+
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                android:text="@string/next"
+                android:textSize="18sp"
+                android:enabled="false"
+                android:backgroundTint="#FF9800" />
+        </LinearLayout>
+
+        <!-- CPU Section -->
+        <TextView
+            android:id="@+id/txtCpu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/cpu"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <ImageView
-            android:id="@+id/imagChoki"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:onClick="onClickImage"
-            app:srcCompat="@drawable/j_ch02" />
-
-        <ImageView
-            android:id="@+id/imageGu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:onClick="onClickImage"
+            android:id="@+id/imgCpu"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:contentDescription="CPUの手"
+            android:scaleType="fitCenter"
+            android:visibility="invisible"
             app:srcCompat="@drawable/j_gu02" />
 
-        <ImageView
-            android:id="@+id/imagePa"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:onClick="onClickImage"
-            app:srcCompat="@drawable/j_pa02" />
-
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btnStart"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="勝負" />
-
-        <Button
-            android:id="@+id/btnNext"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="次の戦いへ" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/txtCpu"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="CPUの手" />
-
-    <ImageView
-        android:id="@+id/imgCpu"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:srcCompat="@drawable/j_gu02" />
-
-</LinearLayout>
+</ScrollView>

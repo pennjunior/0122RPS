@@ -1,11 +1,12 @@
 <resources>
-    <string name="app_name">0122RPS</string>
-    <string name="default_message">何連勝できるかな</string>
+    <string name="app_name">じゃんけんゲーム</string>
+    <string name="default_message">何連勝できるかな?</string>
     <string name="info">じゃんけん</string>
-    <string name="start">勝負</string>
+    <string name="start">勝負!</string>
     <string name="next">次の戦いへ</string>
     <string name="cpu">CPUの手</string>
-    <string name="lose">あなた負けた</string>
-    <string name="draw">引き分け</string>
-    <string name="format_win_info">あなたの勝ち　%d連勝中!</string>string>
+    <string name="lose">あなたの負け!</string>
+    <string name="draw">引き分け!</string>
+    <string name="format_win_info">あなたの勝ち! %d連勝中!</string>
+    <string name="format_win_streak">🏆 %d連勝中! 🏆</string>
 </resources>
